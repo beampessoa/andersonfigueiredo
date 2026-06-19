@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Carregando...</title>
+<meta name="description" id="page-desc" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   ██████╗ ██████╗ ███╗   ██╗███████╗██╗ ██████╗
+  ██╔════╝██╔═══██╗████╗  ██║██╔════╝██║██╔════╝
+  ██║     ██║   ██║██╔██╗ ██║█████╗  ██║██║  ███╗
+  ██║     ██║   ██║██║╚██╗██║██╔══╝  ██║██║   ██║
+  ╚██████╗╚██████╔╝██║ ╚████║██║     ██║╚██████╔╝
+   ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝     ╚═╝ ╚═════╝
+  Altere APENAS este bloco. O restante do site se atualiza sozinho.
+  ============================================================ */
+
+const CONFIG = {
+
+  /* ── IDENTIFICAÇÃO SUPABASE ──────────────────────────────── */
+  supabase: {
+    url:    "https://woafnemdudmfkhagshte.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtpd2l5a2d6b2djeGlzZXluenl5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1MzQ0MDYsImV4cCI6MjA5NzExMDQwNn0.usaaGrGFhizyVqCl1IOPykGfW_EUha3d-pF9_AHUojU",
+    clientId: "anderson-figueiredo"          // client_id gravado no banco
+  },
+
+  /* ── DADOS PESSOAIS ──────────────────────────────────────── */
+  nome:       "Anderson Figueiredo Ferreira",
+  nomeExibido: "Anderson\nFigueiredo",        // \n quebra linha no hero
+  iniciais:   "AF",                           // exibido enquanto não há foto
+  fotoUrl:    "https://woafnemdudmfkhagshte.supabase.co/storage/v1/object/public/Imagens/anderson.jpeg",                             // Cole a URL da foto aqui. Ex: "https://i.imgur.com/xxx.jpg"
+                                              // Deixe "" para usar as iniciais
+
+  /* ── CARGO / POSICIONAMENTO ──────────────────────────────── */
+  cargo:      "Coordenador de Controle da Qualidade | Engenheiro de Produção | Especialista em Integridade Industrial",
+  subtitulo:  "Mais de 18 anos liderando equipes, inspeções industriais e projetos críticos nos setores de Óleo & Gás, Petroquímica, Fertilizantes e Energia — com presença em refinarias Petrobras de norte a sul do Brasil.",
+  crea:       "CREA-BA",
+
+  /* ── CONTATO ─────────────────────────────────────────────── */
+  whatsapp:  "5541999714899",                 // só números, com DDI. Ex: "5571999990000"
+  email:     "anderson@email.com",
+  linkedin:  "https://linkedin.com/in/andersonfigueiredo",
+  curriculo: "",                              // URL do PDF do currículo. Ex: "https://drive.google.com/.../view"
+  cidade:    "Brumado – Bahia",
+
+  /* ── NÚMEROS DE IMPACTO ──────────────────────────────────── */
+  numeros: [
+    { valor: 18, sufixo: "+", label: "Anos de\nExperiência" },
+    { valor: 40, sufixo: "+", label: "Paradas\nIndustriais" },
+    { valor: 52, sufixo: "+", label: "Profissionais\nLiderados" },
+    { valor: 100, sufixo: "%", label: "Conformidade\nem Auditorias" },
+    { valor: 30, sufixo: "%", label: "Redução de\nNão Conformidades" }
+  ],
+
+  /* ── SOBRE ───────────────────────────────────────────────── */
+  sobre: [
+    "Profissional especializado em Controle da Qualidade Industrial, Engenharia de Produção e Gestão de Equipes Técnicas com sólida trajetória em refinarias, petroquímicas e plantas industriais de alta criticidade.",
+    "Atuação direta em projetos Petrobras e grandes contratos nacionais, reconhecido pela liderança estratégica, gestão documental, inspeção industrial, soldagem, Ensaios Não Destrutivos e garantia da conformidade técnica em ambientes de máxima exigência operacional.",
+    "Capacidade comprovada de coordenar equipes multidisciplinares em paradas gerais de manutenção, garantindo segurança, prazo e conformidade com normas ASME, NR-13 e requisitos contratuais Petrobras."
+  ],
+  sobreTags: ["ASME Section VIII","NR-13","Óleo & Gás","SNQC/ABENDI","Lean Six Sigma","TDOC","Petrobras"],
+  sobreStats: [
+    { valor: "18+", label: "Anos de Experiência" },
+    { valor: "9",   label: "Refinarias Petrobras" },
+    { valor: "3",   label: "Empresas de Destaque" }
+  ],
+
+  /* ── VÍDEOS ──────────────────────────────────────────────
+     Cole a URL do YouTube ou Vimeo. Formatos aceitos:
+       YouTube: "https://www.youtube.com/watch?v=ID"
+                "https://youtu.be/ID"
+       Vimeo:   "https://vimeo.com/ID"
+     Deixe "" para exibir placeholder com botão de instrução.
+  ─────────────────────────────────────────────────────────── */
+  videoApresentacao: "",   // Vídeo de apresentação pessoal — seção "Quem é"
+
+  // 3 vídeos estilo story vertical (9:16) — seção "Experiência"
+  // Cole a URL do YouTube ou Vimeo. Deixe url:"" para placeholder.
+  videosTrajetoria: [
+    { url: "https://woafnemdudmfkhagshte.supabase.co/storage/v1/object/sign/videos/ektor.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8wODFkMjNjOC1jY2Q1LTQ3YjUtODliZS1mZGZjN2FmYTA3ZDAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ2aWRlb3MvZWt0b3IubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc4MTgzNjkyMywiZXhwIjoxODEzMzcyOTIzfQ.Na3Z2Uq6uLOnsOvr6ZDvaAzUPzhCtBuOPprdwfZZFN4", titulo: "Abertura de Parada"    },
+    { url: "", titulo: "Treinamento de Equipe" },
+    { url: "", titulo: "Melhores Momentos"     }
+  ],
+
+  /* ── ESPECIALIDADES ──────────────────────────────────────── */
+  especialidades: [
+    { icon: "🎯", nome: "Coordenação de Controle da Qualidade", desc: "Gestão sistêmica de NCRs, auditorias e conformidade contratual" },
+    { icon: "🔍", nome: "Inspeção Industrial", desc: "Vasos de pressão, tubulações, trocadores e estruturas metálicas" },
+    { icon: "⚙️", nome: "Engenharia de Produção", desc: "Otimização de processos e fluxos operacionais industriais" },
+    { icon: "🏭", nome: "Gestão de Paradas Industriais", desc: "PGM, planejamento, escopo e coordenação de paradas gerais" },
+    { icon: "🔧", nome: "Soldagem e END", desc: "LP N2, PM, RT, UT — inspeção e qualificação de juntas soldadas" },
+    { icon: "🛡️", nome: "Integridade Mecânica", desc: "Avaliação de degradação, vida residual e gestão de risco" },
+    { icon: "📋", nome: "Auditorias Técnicas", desc: "100% de conformidade em auditorias contratuais e normativas" },
+    { icon: "📁", nome: "Gestão Documental TDOC", desc: "Data books, registros de qualidade e controle de documentação" },
+    { icon: "📊", nome: "Lean Six Sigma", desc: "Melhoria contínua, redução de desperdícios e retrabalho" },
+    { icon: "👥", nome: "Gestão de Equipes", desc: "Liderança de 52+ profissionais em ambientes de alta criticidade" }
+  ],
+
+  /* ── EXPERIÊNCIA ─────────────────────────────────────────── */
+  experiencia: [
+    {
+      periodo: "2008 – 2022",
+      empresa: "Método Engenharia",
+      cargo: "Inspetor e Coordenador de Qualidade",
+      desc: "14 anos de trajetória em grandes contratos de manutenção e paradas industriais em refinarias Petrobras",
+      ativo: false
+    },
+    {
+      periodo: "2022 – 2025",
+      empresa: "Service Engenharia / Ektor",
+      cargo: "Coordenador de Controle da Qualidade",
+      desc: "Gestão de equipes técnicas, auditorias e conformidade em contratos de engenharia industrial",
+      ativo: false
+    },
+    {
+      periodo: "2025 – Atual",
+      empresa: "GCB Manutenção Industrial",
+      cargo: "Coordenador de Controle da Qualidade",
+      desc: "Projetos em execução em plantas industriais de alta criticidade",
+      ativo: true
+    }
+  ],
+
+  /* ── PROJETOS PETROBRAS ──────────────────────────────────── */
+  projetos: [
+    { nome: "RLAM",  local: "Mataripe · BA" },
+    { nome: "REPLAN", local: "Paulínia · SP" },
+    { nome: "REDUC", local: "Duque de Caxias · RJ" },
+    { nome: "REPAR", local: "Araucária · PR" },
+    { nome: "REVAP", local: "S. José dos Campos · SP" },
+    { nome: "RPBC",  local: "Cubatão · SP" },
+    { nome: "RECAP", local: "Mauá · SP" },
+    { nome: "FAFEN", local: "Camaçari · BA" },
+    { nome: "UTGCA", local: "Caraguatatuba · SP" }
+  ],
+
+  /* ── CERTIFICAÇÕES ───────────────────────────────────────── */
+  certificacoes: [
+    { icon: "🏛️", nome: "CREA-BA",                  orgao: "Registro Profissional" },
+    { icon: "🎖️", nome: "SNQC / ABENDI",            orgao: "Ensaios Não Destrutivos" },
+    { icon: "🔬", nome: "Inspetor LP Nível 2",       orgao: "Líquido Penetrante" },
+    { icon: "⚡",  nome: "Pós em Engenharia de Soldagem",orgao: "Pós Graduação" },
+    { icon: "🛢️", nome: "Inspetor Petrobras",        orgao: "Equipamentos e Instalações" },
+    { icon: "📈", nome: "Lean Six Sigma",             orgao: "White Belt" }
+  ],
+
+  /* ── RESULTADOS ──────────────────────────────────────────── */
+  resultados: [
+    { titulo: "100% Conformidade Técnica",        desc: "Auditorias internas e contratuais sem registros de não conformidade crítica" },
+    { titulo: "Redução de Retrabalho",             desc: "30% de queda em não conformidades por meio de controle preventivo de qualidade" },
+    { titulo: "Equipes de Alta Performance",       desc: "Liderança de 52+ inspetores e técnicos em ambientes de parada de máxima pressão" },
+    { titulo: "Excelência em Auditorias",          desc: "Histórico consistente de aprovação em auditorias Petrobras e clientes industriais" },
+    { titulo: "Segurança Operacional",             desc: "Zero acidentes nas atividades sob coordenação em paradas industriais críticas" },
+    { titulo: "Entregas Dentro do Prazo",          desc: "Gestão de cronograma e caminho crítico em paradas com janela de manutenção restrita" }
+  ],
+
+  /* ── DEPOIMENTOS ─────────────────────────────────────────── */
+  // Para adicionar: { iniciais:"AB", nome:"Nome", cargo:"Cargo · Empresa", texto:"Depoimento aqui." }
+  // Para manter placeholder: deixe o array vazio []
+  depoimentos: [],
+
+  /* ── FORMULÁRIO DE LEADS ─────────────────────────────────── */
+  formTitulo:  "Deixe seu contato",
+  formSubtitulo: "Receba contato direto de Anderson para projetos e oportunidades.",
+
+  /* ── SLOGAN DO RODAPÉ ────────────────────────────────────── */
+  slogan: "\"Qualidade, Liderança e Engenharia a Serviço da Excelência Operacional.\""
+
+};
+/* ============================================================
+   FIM DO BLOCO DE CONFIGURAÇÃO — não altere abaixo desta linha
+   ============================================================ */
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --petroleum: #0A2342; --deep-blue: #0E3A66; --graphite: #1E1E1E;
+    --silver: #B8BDC7; --white: #FFFFFF; --accent: #1A6DB5;
+    --accent-light: #2E8DD4; --border: rgba(184,189,199,0.15);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family:'Inter',sans-serif; background:var(--graphite); color:var(--white); overflow-x:hidden; line-height:1.6; }
+  ::-webkit-scrollbar{width:5px} ::-webkit-scrollbar-track{background:var(--graphite)} ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+  /* NAV */
+  nav { position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,35,66,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 clamp(1.5rem,5vw,4rem);height:64px;display:flex;align-items:center;justify-content:space-between; }
+  .nav-logo { font-family:'Montserrat',sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.12em;color:var(--white);text-transform:uppercase; }
+  .nav-logo span { color:var(--silver);font-weight:300; }
+  .nav-links { display:flex;gap:2rem;list-style:none; }
+  .nav-links a { font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);text-decoration:none;transition:color .2s; }
+  .nav-links a:hover { color:var(--white); }
+  @media(max-width:768px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero { min-height:100vh;background:linear-gradient(135deg,var(--petroleum) 0%,#071829 60%,#0A2342 100%);position:relative;display:flex;align-items:center;justify-content:center;padding:80px clamp(1.5rem,8vw,8rem);overflow:hidden; }
+  .hero::before { content:'';position:absolute;top:-20%;left:-10%;width:140%;height:200%;background:linear-gradient(115deg,transparent 40%,rgba(26,109,181,.06) 40.5%,rgba(26,109,181,.06) 42%,transparent 42.5%,transparent 54%,rgba(184,189,199,.04) 54.5%,rgba(184,189,199,.04) 55%,transparent 55.5%);pointer-events:none; }
+  .hero::after { content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent); }
+  .hero-grid { position:absolute;inset:0;background-image:linear-gradient(rgba(26,109,181,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,109,181,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none; }
+  .hero-content { position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center;max-width:1100px;width:100%; }
+ .avatar-frame { width:clamp(400px,22vw,240px);height:clamp(400px,22vw,240px);border-radius:16px;border:2px solid rgba(26,109,181,.5);padding:0;background:linear-gradient(135deg,var(--accent),var(--petroleum));position:relative; }
+
+.avatar-frame::after { content:'';position:absolute;inset:-8px;border-radius:20px;border:1px solid rgba(184,189,199,.12); }
+
+.avatar-inner { width:100%;height:100%;border-radius:14px;background:linear-gradient(135deg,#1a3a5c,#0E3A66);display:flex;align-items:center;justify-content:center;overflow:hidden; }
+
+.avatar-inner img { width:100%;height:100%;object-fit:cover;border-radius:14px;object-position:center top; }
+  .hero-eyebrow { display:inline-flex;align-items:center;gap:.6rem;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-light);margin-bottom:1.2rem; }
+  .hero-eyebrow::before { content:'';display:block;width:24px;height:1px;background:var(--accent-light); }
+  .hero-name { font-family:'Montserrat',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.0;letter-spacing:-.02em;color:var(--white);text-transform:uppercase;margin-bottom:.4rem;white-space:pre-line; }
+  .hero-title { font-size:clamp(.85rem,1.8vw,1.05rem);font-weight:400;color:var(--silver);letter-spacing:.01em;margin-bottom:1.6rem;line-height:1.5; }
+  .hero-title strong { color:var(--white);font-weight:600; }
+  .hero-divider { width:48px;height:3px;background:linear-gradient(90deg,var(--accent),transparent);margin-bottom:1.4rem;border-radius:2px; }
+  .hero-subtitle { font-size:clamp(.88rem,1.5vw,.98rem);color:rgba(184,189,199,.8);max-width:560px;margin-bottom:2.4rem;line-height:1.7;text-align:justify; }
+  .hero-cta { display:flex;flex-wrap:wrap;gap:.75rem; }
+  @media(max-width:640px){.hero-content{grid-template-columns:1fr;text-align:center}.hero-avatar{display:flex;justify-content:center}.hero-eyebrow{justify-content:center}.hero-divider{margin:0 auto 1.4rem}.hero-subtitle{margin:0 auto 2.4rem}.hero-cta{justify-content:center}}
+
+  /* BTN */
+  .btn { display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:3px;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all .25s ease; }
+  .btn-primary { background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--white);box-shadow:0 4px 20px rgba(26,109,181,.35); }
+  .btn-primary:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,109,181,.5); }
+  .btn-outline { background:transparent;color:var(--silver);border:1px solid rgba(184,189,199,.3); }
+  .btn-outline:hover { background:rgba(184,189,199,.07);border-color:rgba(184,189,199,.55);color:var(--white);transform:translateY(-2px); }
+
+  /* SECTIONS */
+  section { padding:clamp(4rem,8vw,7rem) clamp(1.5rem,8vw,8rem); }
+  .section-label { font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-light);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem; }
+  .section-label::before { content:'';display:block;width:20px;height:1px;background:var(--accent-light); }
+  .section-title { font-family:'Montserrat',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;color:var(--white);line-height:1.15;letter-spacing:-.01em;margin-bottom:1rem; }
+  .section-desc { font-size:.95rem;color:rgba(184,189,199,.7);max-width:560px;line-height:1.75; }
+
+  /* NUMBERS */
+  .numbers-section { background:var(--petroleum);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:clamp(3rem,6vw,5rem) clamp(1.5rem,8vw,8rem); }
+  .numbers-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden; }
+  .number-card { background:var(--petroleum);padding:2.5rem 1.5rem;text-align:center;transition:background .3s; }
+  .number-card:hover { background:var(--deep-blue); }
+  .number-value { font-family:'Montserrat',sans-serif;font-size:clamp(2.4rem,4vw,3.4rem);font-weight:900;color:var(--white);letter-spacing:-.02em;line-height:1;margin-bottom:.3rem; }
+  .number-suffix { color:var(--accent-light); }
+  .number-label { font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);line-height:1.4;white-space:pre-line; }
+
+  /* ABOUT */
+  .about-section { background:var(--graphite);display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,6rem);align-items:center; }
+  .about-card { background:linear-gradient(135deg,var(--petroleum),#0c2a48);border:1px solid var(--border);border-radius:4px;padding:2.5rem;position:relative;overflow:hidden; }
+  .about-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-light),transparent); }
+  .about-card-num { font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:900;color:var(--white);letter-spacing:-.02em; }
+  .about-card-num span { color:var(--accent-light); }
+  .about-card-desc { font-size:.8rem;color:var(--silver);text-transform:uppercase;letter-spacing:.1em;font-weight:500;margin-top:.2rem; }
+  .about-divider { height:1px;background:var(--border);margin:1.5rem 0; }
+  .about-text p { font-size:.98rem;color:rgba(184,189,199,.8);line-height:1.8;margin-bottom:1.2rem;text-align:justify; }
+  .about-tag-list { display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem; }
+  .about-tag { background:rgba(26,109,181,.12);border:1px solid rgba(26,109,181,.25);color:var(--accent-light);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .8rem;border-radius:2px; }
+  @media(max-width:900px){.about-section{grid-template-columns:1fr}}
+
+  /* VÍDEO — bloco compartilhado entre as duas seções */
+  .video-block { position:relative;border-radius:4px;overflow:hidden;background:#0a1a2e;border:1px solid var(--border); }
+  .video-block iframe { display:block;width:100%;height:100%;border:none; }
+
+  /* Vídeo na seção Sobre — coluna direita */
+  .about-video { height:clamp(200px,28vw,320px); }
+  .about-video.placeholder { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;min-height:220px;padding:2rem;text-align:center; }
+
+  /* STORIES — 3 vídeos verticais 9:16 — seção Experiência */
+  .exp-video-wrap { margin-top:2.5rem; }
+  .exp-video-label { font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-light);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem; }
+  .exp-video-label::before { content:'';display:block;width:20px;height:1px;background:var(--accent-light); }
+  .stories-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem; }
+  @media(max-width:700px){ .stories-grid { grid-template-columns:1fr; } }
+  .story-item { display:flex;flex-direction:column;gap:.7rem; }
+  .story-titulo { font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:700;color:var(--white);letter-spacing:.08em;text-transform:uppercase;text-align:center; }
+  .story-frame { position:relative;width:100%;padding-top:177.78%;border-radius:12px;overflow:hidden;background:#0a1a2e;border:1px solid var(--border); }
+  .story-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:none; }
+  .story-frame .story-ph { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:1.5rem;text-align:center; }
+
+  /* Placeholder comum */
+  .vid-ph-icon { font-size:2.8rem;opacity:.35; }
+  .vid-ph-title { font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;color:var(--silver);opacity:.55; }
+  .vid-ph-hint { font-size:.7rem;color:rgba(184,189,199,.3);max-width:180px;line-height:1.5; }
+  .vid-ph-pill { display:inline-flex;align-items:center;gap:.4rem;background:rgba(26,109,181,.1);border:1px dashed rgba(26,109,181,.3);border-radius:20px;padding:.3rem .8rem;font-size:.68rem;color:var(--accent-light);font-weight:600;letter-spacing:.06em; }
+
+  /* Sobre — 3 colunas em desktop: card | texto | vídeo */
+  .about-section { grid-template-columns: minmax(200px,280px) 1fr minmax(240px,380px); }
+  @media(max-width:1100px) { .about-section { grid-template-columns: 1fr 1fr; } .about-video-col { grid-column:1/-1; } }
+  @media(max-width:700px)  { .about-section { grid-template-columns: 1fr; } }
+
+  /* ESPECIALIDADES */
+  .esp-section { background:linear-gradient(180deg,#161616,var(--graphite)); }
+  .esp-header { display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;margin-bottom:3rem; }
+  .esp-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden; }
+  .esp-card { background:#161616;padding:1.8rem;display:flex;align-items:flex-start;gap:1rem;transition:background .25s; }
+  .esp-card:hover { background:rgba(14,58,102,.35); }
+  .esp-icon { width:36px;height:36px;flex-shrink:0;background:rgba(26,109,181,.12);border:1px solid rgba(26,109,181,.2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:1rem; }
+  .esp-name { font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:700;color:var(--white);line-height:1.3; }
+  .esp-desc { font-size:.75rem;color:var(--silver);margin-top:.25rem;line-height:1.5; }
+  @media(max-width:640px){.esp-header{grid-template-columns:1fr}}
+
+  /* EXPERIÊNCIA */
+  .exp-section { background:var(--petroleum); }
+  .exp-layout { display:grid;grid-template-columns:1fr 2fr;gap:clamp(2rem,5vw,5rem);margin-top:3rem; }
+  .timeline { position:relative; }
+  .timeline::before { content:'';position:absolute;left:12px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--accent),transparent); }
+  .tl-item { position:relative;padding-left:3rem;padding-bottom:2.5rem; }
+  .tl-item:last-child { padding-bottom:0; }
+  .tl-dot { position:absolute;left:6px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--petroleum);box-shadow:0 0 0 3px rgba(26,109,181,.2); }
+  .tl-dot.active { background:var(--white);box-shadow:0 0 0 3px rgba(26,109,181,.4),0 0 12px rgba(26,109,181,.5); }
+  .tl-period { font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-light);margin-bottom:.3rem; }
+  .tl-company { font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;color:var(--white);margin-bottom:.3rem; }
+  .tl-role-title { font-size:.78rem;color:var(--accent-light);font-weight:600;margin-bottom:.2rem; }
+  .tl-role { font-size:.8rem;color:var(--silver);line-height:1.5; }
+  .projects-panel { background:rgba(10,35,66,.5);border:1px solid var(--border);border-radius:4px;padding:2rem; }
+  .projects-title { font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-light);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border); }
+  .projects-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.6rem;margin-bottom:2rem; }
+  .project-badge { background:rgba(26,109,181,.1);border:1px solid rgba(26,109,181,.22);border-radius:3px;padding:.65rem .75rem;text-align:center;transition:all .2s; }
+  .project-badge:hover { background:rgba(26,109,181,.22);border-color:rgba(26,109,181,.45);transform:translateY(-1px); }
+  .project-badge-name { font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:800;color:var(--white); }
+  .project-badge-desc { font-size:.65rem;color:var(--silver);margin-top:.2rem;text-transform:uppercase;letter-spacing:.08em; }
+  @media(max-width:800px){.exp-layout{grid-template-columns:1fr}}
+
+  /* CERTIFICAÇÕES */
+  .cert-section { background:var(--graphite); }
+  .cert-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:2.5rem; }
+  .cert-card { background:rgba(14,58,102,.15);border:1px solid rgba(184,189,199,.12);border-radius:4px;padding:1.6rem 1.4rem;text-align:center;backdrop-filter:blur(10px);transition:all .3s;position:relative;overflow:hidden; }
+  .cert-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:scaleX(0);transition:transform .3s; }
+  .cert-card:hover { background:rgba(14,58,102,.28);border-color:rgba(26,109,181,.35);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.25); }
+  .cert-card:hover::before { transform:scaleX(1); }
+  .cert-seal { width:48px;height:48px;background:linear-gradient(135deg,var(--accent),var(--deep-blue));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto .9rem;box-shadow:0 4px 12px rgba(26,109,181,.3); }
+  .cert-name { font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;color:var(--white);line-height:1.3; }
+  .cert-body { font-size:.7rem;color:var(--accent-light);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:.3rem; }
+
+  /* RESULTADOS */
+  .results-section { background:linear-gradient(135deg,#0c1f38,var(--petroleum));border-top:1px solid var(--border); }
+  .results-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:2.5rem; }
+  .result-card { background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:4px;padding:1.5rem 1.8rem;display:flex;align-items:flex-start;gap:1rem;transition:all .25s; }
+  .result-card:hover { background:rgba(26,109,181,.1);border-color:rgba(26,109,181,.3); }
+  .result-check { width:28px;height:28px;flex-shrink:0;background:rgba(26,109,181,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--accent-light);font-weight:700; }
+  .result-text { font-size:.92rem;font-weight:600;color:var(--white);line-height:1.4; }
+  .result-sub { font-size:.78rem;color:var(--silver);margin-top:.2rem;line-height:1.5; }
+
+  /* LINKS RÁPIDOS */
+  .links-section { background:#111; }
+  .links-inner { max-width:680px;margin:0 auto;padding-top:1.5rem; }
+  .link-btn { display:flex;align-items:center;gap:1rem;width:100%;padding:1.1rem 1.8rem;background:rgba(14,58,102,.18);border:1px solid var(--border);border-radius:4px;color:var(--white);text-decoration:none;font-family:'Montserrat',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:all .25s;margin-bottom:.7rem; }
+  .link-btn:hover { background:rgba(26,109,181,.22);border-color:rgba(26,109,181,.4);transform:translateX(4px); }
+  .link-btn-icon { width:36px;height:36px;flex-shrink:0;background:rgba(26,109,181,.18);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:1rem; }
+  .link-btn-arrow { margin-left:auto;color:var(--silver); }
+
+  /* FORMULÁRIO DE LEADS */
+  .lead-section { background:var(--petroleum);border-top:1px solid var(--border); }
+  .lead-form-wrap { max-width:480px;margin-top:2.5rem; }
+  .lead-form { display:flex;flex-direction:column;gap:.9rem; }
+  .lead-input { background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:3px;padding:.85rem 1rem;color:var(--white);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;width:100%; }
+  .lead-input::placeholder { color:rgba(184,189,199,.45); }
+  .lead-input:focus { border-color:rgba(26,109,181,.6); }
+  .lead-msg { font-size:.78rem;padding:.6rem .9rem;border-radius:3px;display:none; }
+  .lead-msg.success { background:rgba(76,175,80,.12);border:1px solid rgba(76,175,80,.3);color:#81c784;display:block; }
+  .lead-msg.error   { background:rgba(244,67,54,.1); border:1px solid rgba(244,67,54,.3);color:#e57373;display:block; }
+
+  /* DEPOIMENTOS */
+  .test-section { background:var(--petroleum);border-top:1px solid var(--border);border-bottom:1px solid var(--border); }
+  .test-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:2.5rem; }
+  .test-card { background:rgba(255,255,255,.03);border:1px solid rgba(184,189,199,.1);border-radius:4px;padding:2rem;transition:all .3s; }
+  .test-card:hover { background:rgba(26,109,181,.08);border-color:rgba(26,109,181,.2); }
+  .test-quote { font-size:3rem;color:rgba(26,109,181,.25);font-family:'Montserrat',sans-serif;font-weight:900;line-height:1;margin-bottom:.5rem; }
+  .test-text { font-size:.9rem;color:rgba(184,189,199,.8);line-height:1.75;font-style:italic;margin-bottom:1.5rem; }
+  .test-placeholder { color:rgba(184,189,199,.3);font-style:normal;font-size:.8rem;text-align:center;padding:1.5rem 0; }
+  .test-author { display:flex;align-items:center;gap:.9rem; }
+  .test-avatar { width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--deep-blue));display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:.85rem;color:var(--white); }
+  .test-name { font-weight:700;font-size:.85rem;color:var(--white); }
+  .test-role { font-size:.72rem;color:var(--accent-light);text-transform:uppercase;letter-spacing:.08em; }
+
+  /* CONTATO */
+  .contact-section { background:var(--graphite); }
+  .contact-layout { display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);margin-top:2.5rem;align-items:start; }
+  .contact-info-item { display:flex;align-items:center;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--border);text-decoration:none;transition:all .2s; }
+  .contact-ico { width:40px;height:40px;flex-shrink:0;background:rgba(26,109,181,.12);border:1px solid rgba(26,109,181,.2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:1rem; }
+  .contact-type { font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-light);margin-bottom:.15rem; }
+  .contact-label { font-weight:600;font-size:.92rem;color:var(--silver);transition:color .2s; }
+  .contact-info-item:hover .contact-label { color:var(--white); }
+  .availability-card { background:linear-gradient(135deg,var(--petroleum),#0c2a48);border:1px solid rgba(26,109,181,.25);border-radius:4px;padding:2rem;position:relative;overflow:hidden; }
+  .availability-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-light)); }
+  .avail-status { display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#4CAF50;margin-bottom:1rem; }
+  .avail-dot { width:7px;height:7px;border-radius:50%;background:#4CAF50;box-shadow:0 0 8px #4CAF50;animation:pulse-green 2s infinite; }
+  @keyframes pulse-green { 0%,100%{box-shadow:0 0 4px #4CAF50}50%{box-shadow:0 0 12px #4CAF50,0 0 20px rgba(76,175,80,.3)} }
+  .avail-title { font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:800;color:var(--white);margin-bottom:.6rem; }
+  .avail-desc { font-size:.85rem;color:rgba(184,189,199,.75);line-height:1.65;margin-bottom:1.5rem; }
+  @media(max-width:800px){.contact-layout{grid-template-columns:1fr}}
+
+  /* FOOTER */
+  footer { background:#0a0a0a;border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,8vw,8rem);text-align:center; }
+  .footer-logo { font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:.1em;text-transform:uppercase;color:var(--white);margin-bottom:.5rem; }
+  .footer-slogan { font-size:.85rem;color:var(--silver);font-style:italic;max-width:500px;margin:0 auto 1.5rem;line-height:1.6; }
+  .footer-line { width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:1.5rem auto; }
+  .footer-copy { font-size:.72rem;color:rgba(184,189,199,.4);letter-spacing:.08em; }
+
+  /* ANIMATIONS */
+  .fade-in { opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease; }
+  .fade-in.visible { opacity:1;transform:translateY(0); }
+  .fade-in-delay-1{transition-delay:.1s}.fade-in-delay-2{transition-delay:.2s}.fade-in-delay-3{transition-delay:.3s}.fade-in-delay-4{transition-delay:.4s}
+  @media(prefers-reduced-motion:reduce){.fade-in{opacity:1;transform:none;transition:none}.avail-dot{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" id="nav-logo-txt">Anderson <span>Figueiredo</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#certificacoes">Certificações</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-avatar fade-in">
+      <div class="avatar-frame">
+        <div class="avatar-inner" id="hero-avatar-inner">AF</div>
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="hero-eyebrow fade-in fade-in-delay-1" id="hero-eyebrow">Engenheiro · CREA-BA</div>
+      <h1 class="hero-name fade-in fade-in-delay-1" id="hero-name">ANDERSON<br>FIGUEIREDO</h1>
+      <p class="hero-title fade-in fade-in-delay-2" id="hero-title-text"></p>
+      <div class="hero-divider fade-in fade-in-delay-2"></div>
+      <p class="hero-subtitle fade-in fade-in-delay-3" id="hero-subtitle"></p>
+      <div class="hero-cta fade-in fade-in-delay-4" id="hero-cta"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<div class="numbers-section">
+  <div class="numbers-grid" id="numbers-grid"></div>
+</div>
+
+<!-- SOBRE -->
+<section class="about-section" id="sobre">
+  <div class="fade-in">
+    <div class="about-card">
+      <div id="about-stats"></div>
+      <div style="border-top:1px solid var(--border);padding-top:1.2rem;margin-top:0.5rem;">
+        <div style="font-size:.72rem;color:var(--silver);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:.4rem;">Localização</div>
+        <div style="font-size:.9rem;color:var(--white);font-weight:600;" id="cidade-txt">📍 Brumado – BA</div>
+        <div style="font-size:.78rem;color:var(--accent-light);margin-top:.2rem;">Disponível para projetos em todo Brasil</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-text fade-in fade-in-delay-1">
+    <div class="section-label">Quem é</div>
+    <h2 class="section-title" id="sobre-nome">Anderson Figueiredo Ferreira</h2>
+    <div id="sobre-paragrafos"></div>
+    <div class="about-tag-list" id="sobre-tags"></div>
+  </div>
+  <div class="about-video-col fade-in fade-in-delay-2" id="about-video-col"></div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section class="esp-section" id="especialidades">
+  <div class="esp-header">
+    <div>
+      <div class="section-label">Competências</div>
+      <h2 class="section-title">Especialidades</h2>
+    </div>
+    <div class="section-desc" style="max-width:280px;text-align:right;">Domínio técnico consolidado em cada frente da qualidade industrial.</div>
+  </div>
+  <div class="esp-grid" id="esp-grid"></div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section class="exp-section" id="experiencia">
+  <div class="section-label">Trajetória</div>
+  <h2 class="section-title">Experiência Profissional</h2>
+  <div class="exp-layout">
+    <div class="timeline" id="timeline"></div>
+    <div class="projects-panel fade-in fade-in-delay-1">
+      <div class="projects-title">Projetos Petrobras — Refinarias & Plantas Atendidas</div>
+      <div class="projects-grid" id="projects-grid"></div>
+      <div style="border-top:1px solid var(--border);padding-top:1.2rem;margin-top:.5rem;">
+        <div style="font-size:.7rem;color:var(--silver);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:.6rem;">Setores de Atuação</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+          <span class="about-tag">Óleo & Gás</span>
+          <span class="about-tag">Petroquímica</span>
+          <span class="about-tag">Fertilizantes</span>
+          <span class="about-tag">Energia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- VÍDEO DE TRAJETÓRIA -->
+  <div class="exp-video-wrap fade-in" id="exp-video-wrap"></div>
+</section>
+
+<!-- CERTIFICAÇÕES -->
+<section class="cert-section" id="certificacoes">
+  <div class="section-label">Qualificações</div>
+  <h2 class="section-title">Certificações e Registros</h2>
+  <div class="cert-grid" id="cert-grid"></div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results-section" id="resultados">
+  <div class="section-label">Impacto</div>
+  <h2 class="section-title">Resultados que Geram Confiança</h2>
+  <div class="results-grid" id="results-grid"></div>
+</section>
+
+<!-- LINKS RÁPIDOS -->
+<section class="links-section" id="links">
+  <div style="text-align:center;max-width:500px;margin:0 auto 2rem;">
+    <div class="section-label" style="justify-content:center;">Acesso Rápido</div>
+    <h2 class="section-title">Links Profissionais</h2>
+  </div>
+  <div class="links-inner" id="links-inner"></div>
+</section>
+
+<!-- FORMULÁRIO DE LEADS -->
+<section class="lead-section" id="contato-form">
+  <div class="section-label">Oportunidades</div>
+  <h2 class="section-title" id="form-titulo">Deixe seu contato</h2>
+  <p class="section-desc" id="form-subtitulo"></p>
+  <div class="lead-form-wrap">
+    <form class="lead-form" id="lead-form" onsubmit="return false;">
+      <input class="lead-input" type="text"  id="lead-name"  placeholder="Seu nome" required>
+      <input class="lead-input" type="tel"   id="lead-phone" placeholder="WhatsApp (com DDD)" required>
+      <div class="lead-msg" id="lead-msg"></div>
+      <button type="submit" class="btn btn-primary" style="justify-content:center;" onclick="submitLead()">
+        Enviar Contato
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="test-section" id="depoimentos">
+  <div class="section-label">Recomendações</div>
+  <h2 class="section-title">O que dizem sobre Anderson</h2>
+  <p class="section-desc">Depoimentos de gestores, engenheiros e clientes que trabalharam diretamente com Anderson.</p>
+  <div class="test-grid" id="test-grid"></div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact-section" id="contato">
+  <div class="section-label">Fale Comigo</div>
+  <h2 class="section-title">Contato Profissional</h2>
+  <div class="contact-layout">
+    <div id="contact-items"></div>
+    <div class="availability-card fade-in fade-in-delay-1">
+      <div class="avail-status"><div class="avail-dot"></div>Disponível</div>
+      <div class="avail-title">Disponibilidade Imediata</div>
+      <div class="avail-desc">Aberto a projetos, contratos e oportunidades em regime de campo ou remoto em todo território nacional — incluindo Petrobras, refinarias, plantas petroquímicas, fertilizantes e energia.</div>
+      <a id="avail-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;justify-content:center;" data-link="whatsapp">📱 Iniciar Contato</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo" id="footer-nome">Anderson Figueiredo</div>
+  <div class="footer-slogan" id="footer-slogan"></div>
+  <div class="footer-line"></div>
+  <div class="footer-copy" id="footer-copy"></div>
+</footer>
+
+<script>
+/* ── VIDEO HELPERS ─────────────────────────────────────── */
+function toEmbedUrl(url) {
+  if (!url) return '';
+  // YouTube watch ou youtu.be
+  let m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (m) return `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1`;
+  // Vimeo
+  m = url.match(/vimeo\.com\/(\d+)/);
+  if (m) return `https://player.vimeo.com/video/${m[1]}?title=0&byline=0&portrait=0`;
+  return '';
+}
+
+function renderVideo(containerEl, url, cssClass, phTitle, phHint) {
+  const embed = toEmbedUrl(url);
+  if (embed) {
+    containerEl.innerHTML = `
+      <div class="video-block ${cssClass}">
+        <iframe src="${embed}" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>`;
+  } else {
+    containerEl.innerHTML = `
+      <div class="video-block ${cssClass} placeholder">
+        <div class="vid-ph-icon">🎬</div>
+        <div class="vid-ph-title">${phTitle}</div>
+        <div class="vid-ph-hint">${phHint}</div>
+        <div class="vid-ph-pill">▶ Cole a URL no CONFIG</div>
+      </div>`;
+  }
+}
+
+function renderStories(wrap, stories) {
+  wrap.innerHTML = `
+    <div class="exp-video-label">Melhores Momentos & Aberturas de Parada</div>
+    <div class="stories-grid">
+      ${stories.map(s => {
+        const embed  = toEmbedUrl(s.url);
+        const isMp4  = s.url && /\.(mp4|mov|webm)/i.test(s.url);
+        return `
+          <div class="story-item">
+            <div class="story-titulo">${s.titulo}</div>
+            <div class="story-frame">
+              ${embed
+                ? `<iframe src="${embed}" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+                : isMp4
+                  ? `<video src="${s.url}" controls playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;"></video>`
+                  : `<div class="story-ph">
+                       <div class="vid-ph-icon">🎬</div>
+                       <div class="vid-ph-title">${s.titulo}</div>
+                       <div class="vid-ph-hint">Cole a URL em videosTrajetoria no CONFIG</div>
+                       <div class="vid-ph-pill">▶ Adicionar vídeo</div>
+                     </div>`
+              }
+            </div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+/* ── UTM HELPERS ──────────────────────────────────────── */
+function getUtm() {
+  const p = new URLSearchParams(window.location.search);
+  return {
+    source:   p.get('utm_source')   || '',
+    medium:   p.get('utm_medium')   || '',
+    campaign: p.get('utm_campaign') || ''
+  };
+}
+
+/* ── SUPABASE ─────────────────────────────────────────── */
+const SB = {
+  async insert(table, payload) {
+    try {
+      const r = await fetch(`${CONFIG.supabase.url}/rest/v1/${table}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': CONFIG.supabase.anonKey,
+          'Authorization': `Bearer ${CONFIG.supabase.anonKey}`,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ client_id: CONFIG.supabase.clientId, ...payload })
+      });
+      return r.ok;
+    } catch(e) { console.warn('SB error', e); return false; }
+  }
+};
+
+/* ── CLIENT ID ────────────────────────────────────────── */
+function getClientId() {
+  let id = localStorage.getItem('_cid');
+  if (!id) { id = 'c_' + Math.random().toString(36).slice(2,11); localStorage.setItem('_cid',id); }
+  return id;
+}
+
+/* ── PAGE VIEW ────────────────────────────────────────── */
+function trackPageView() {
+  const utm = getUtm();
+  SB.insert('page_views', {
+    client_id:    getClientId(),
+    page:         CONFIG.supabase.clientId,
+    utm_source:   utm.source,
+    utm_medium:   utm.medium,
+    utm_campaign: utm.campaign
+  });
+}
+
+/* ── LINK CLICK ───────────────────────────────────────── */
+function trackClick(type, label) {
+  const utm = getUtm();
+  SB.insert('link_clicks', {
+    client_id:    getClientId(),
+    link_type:    type,
+    link_label:   label,
+    utm_source:   utm.source,
+    utm_medium:   utm.medium,
+    utm_campaign: utm.campaign
+  });
+}
+
+/* ── LEAD SUBMIT ──────────────────────────────────────── */
+async function submitLead() {
+  const name  = document.getElementById('lead-name').value.trim();
+  const phone = document.getElementById('lead-phone').value.trim();
+  const msg   = document.getElementById('lead-msg');
+  if (!name || !phone) { msg.className='lead-msg error'; msg.textContent='Preencha nome e WhatsApp.'; return; }
+  const utm = getUtm();
+  const ok = await SB.insert('leads', {
+    client_id:    getClientId(),
+    name, phone,
+    utm_source:   utm.source,
+    utm_medium:   utm.medium,
+    utm_campaign: utm.campaign
+  });
+  if (ok) {
+    msg.className='lead-msg success';
+    msg.textContent='✔ Recebido! Anderson entrará em contato em breve.';
+    document.getElementById('lead-name').value='';
+    document.getElementById('lead-phone').value='';
+  } else {
+    msg.className='lead-msg error';
+    msg.textContent='Erro ao enviar. Tente pelo WhatsApp.';
+  }
+}
+
+/* ── RENDER ───────────────────────────────────────────── */
+function render() {
+  const C = CONFIG;
+
+  /* meta */
+  document.title = `${C.nome} | Coordenador de Controle da Qualidade Industrial`;
+  document.getElementById('page-desc').content = `${C.nome} – ${C.cargo}`;
+
+  /* nav */
+  const parts = C.nome.split(' ');
+  document.getElementById('nav-logo-txt').innerHTML =
+    `${parts[0]} <span>${parts.slice(1).join(' ')}</span>`;
+
+  /* hero avatar */
+  const ai = document.getElementById('hero-avatar-inner');
+  if (C.fotoUrl) {
+    ai.innerHTML = `<img src="${C.fotoUrl}" alt="Foto de ${C.nome}">`;
+  } else {
+    ai.textContent = C.iniciais;
+  }
+
+  /* hero text */
+  document.getElementById('hero-eyebrow').textContent = `Engenheiro de Produção · ${C.crea}`;
+  document.getElementById('hero-name').textContent = C.nomeExibido.toUpperCase();
+  document.getElementById('hero-title-text').innerHTML =
+    C.cargo.split('|').map((p,i) => i===0 ? `<strong>${p.trim()}</strong>` : p.trim()).join(' · ');
+  document.getElementById('hero-subtitle').textContent = C.subtitulo;
+
+  /* hero cta */
+  const wa = `https://wa.me/${C.whatsapp}`;
+  document.getElementById('hero-cta').innerHTML = `
+    <a href="${wa}" class="btn btn-primary" target="_blank" rel="noopener" onclick="trackClick('whatsapp','hero-cta')">📱 WhatsApp</a>
+    <a href="${C.linkedin}" class="btn btn-outline" target="_blank" rel="noopener" onclick="trackClick('linkedin','hero-cta')">💼 LinkedIn</a>
+    ${C.curriculo ? `<a href="${C.curriculo}" class="btn btn-outline" target="_blank" rel="noopener" onclick="trackClick('curriculo','hero-cta')">📄 Currículo PDF</a>` : ''}
+    <a href="mailto:${C.email}" class="btn btn-outline" onclick="trackClick('email','hero-cta')">✉ E-mail</a>
+  `;
+
+  /* numbers */
+  document.getElementById('numbers-grid').innerHTML = C.numeros.map((n,i) => `
+    <div class="number-card fade-in${i>0?' fade-in-delay-'+Math.min(i,4):''}">
+      <div class="number-value"><span class="counter" data-target="${n.valor}">0</span><span class="number-suffix">${n.sufixo}</span></div>
+      <div class="number-label">${n.label}</div>
+    </div>`).join('');
+
+  /* sobre stats */
+  document.getElementById('about-stats').innerHTML = C.sobreStats.map((s,i) => `
+    ${i>0?'<div class="about-divider"></div>':''}
+    <div class="about-card-stat" style="${i===0?'':''}">
+      <div class="about-card-num">${s.valor}</div>
+      <div class="about-card-desc">${s.label}</div>
+    </div>`).join('');
+  document.getElementById('cidade-txt').innerHTML = `📍 ${C.cidade}`;
+  document.getElementById('sobre-nome').textContent = C.nome;
+  document.getElementById('sobre-paragrafos').innerHTML = C.sobre.map(p=>`<p>${p}</p>`).join('');
+  document.getElementById('sobre-tags').innerHTML = C.sobreTags.map(t=>`<span class="about-tag">${t}</span>`).join('');
+
+  /* vídeo de apresentação — seção Sobre */
+  renderVideo(
+    document.getElementById('about-video-col'),
+    C.videoApresentacao,
+    'about-video',
+    'Vídeo de Apresentação',
+    'Adicione a URL do YouTube ou Vimeo em videoApresentacao no CONFIG'
+  );
+
+  /* especialidades */
+  document.getElementById('esp-grid').innerHTML = C.especialidades.map((e,i) => `
+    <div class="esp-card fade-in${i%3>0?' fade-in-delay-'+i%3:''}">
+      <div class="esp-icon">${e.icon}</div>
+      <div><div class="esp-name">${e.nome}</div><div class="esp-desc">${e.desc}</div></div>
+    </div>`).join('');
+
+  /* timeline */
+  document.getElementById('timeline').innerHTML = C.experiencia.map((e,i) => `
+    <div class="tl-item fade-in${i>0?' fade-in-delay-'+i:''}">
+      <div class="tl-dot${e.ativo?' active':''}"></div>
+      <div class="tl-period">${e.periodo}</div>
+      <div class="tl-company">${e.empresa}</div>
+      <div class="tl-role-title">${e.cargo}</div>
+      <div class="tl-role">${e.desc}</div>
+    </div>`).join('');
+
+  /* projetos */
+  document.getElementById('projects-grid').innerHTML = C.projetos.map(p=>`
+    <div class="project-badge">
+      <div class="project-badge-name">${p.nome}</div>
+      <div class="project-badge-desc">${p.local}</div>
+    </div>`).join('');
+
+  /* stories de trajetória — seção Experiência */
+  renderStories(document.getElementById('exp-video-wrap'), C.videosTrajetoria);
+
+  /* certificações */
+  document.getElementById('cert-grid').innerHTML = C.certificacoes.map((c,i)=>`
+    <div class="cert-card fade-in${i>0?' fade-in-delay-'+Math.min(i,4):''}">
+      <div class="cert-seal">${c.icon}</div>
+      <div class="cert-name">${c.nome}</div>
+      <div class="cert-body">${c.orgao}</div>
+    </div>`).join('');
+
+  /* resultados */
+  document.getElementById('results-grid').innerHTML = C.resultados.map((r,i)=>`
+    <div class="result-card fade-in${i%3>0?' fade-in-delay-'+i%3:''}">
+      <div class="result-check">✓</div>
+      <div><div class="result-text">${r.titulo}</div><div class="result-sub">${r.desc}</div></div>
+    </div>`).join('');
+
+  /* links rápidos */
+  const links = [
+    { icon:'📄', label:'Baixar Currículo',        href: C.curriculo || '#', type:'curriculo' },
+    { icon:'💼', label:'LinkedIn Profissional',    href: C.linkedin, type:'linkedin' },
+    { icon:'📱', label:'WhatsApp',                 href: `https://wa.me/${C.whatsapp}`, type:'whatsapp' },
+    { icon:'📧', label:'Enviar E-mail',            href: `mailto:${C.email}`, type:'email' },
+    { icon:'📍', label:`Registro ${C.crea}`,       href: '#certificacoes', type:'crea' },
+    { icon:'🏭', label:'Portfólio Profissional',   href: '#resultados', type:'portfolio' },
+    { icon:'📑', label:'Certificações',            href: '#certificacoes', type:'certificacoes' },
+    { icon:'🎓', label:'Formação Acadêmica',       href: '#sobre', type:'formacao' }
+  ];
+  document.getElementById('links-inner').innerHTML = links.map((l,i)=>`
+    <a href="${l.href}" class="link-btn fade-in${i>0?' fade-in-delay-'+Math.min(i%4,4):''}"
+       ${l.href.startsWith('http')?'target="_blank" rel="noopener"':''}
+       onclick="trackClick('${l.type}','links-rapidos')">
+      <span class="link-btn-icon">${l.icon}</span>
+      ${l.label}
+      <span class="link-btn-arrow">→</span>
+    </a>`).join('');
+
+  /* form */
+  document.getElementById('form-titulo').textContent  = C.formTitulo;
+  document.getElementById('form-subtitulo').textContent = C.formSubtitulo;
+
+  /* depoimentos */
+  const tg = document.getElementById('test-grid');
+  if (C.depoimentos.length === 0) {
+    // placeholders
+    tg.innerHTML = ['Gerente de Contrato','Engenheiro Sênior','Coordenador de Parada'].map(r=>`
+      <div class="test-card fade-in">
+        <div class="test-quote">"</div>
+        <div class="test-placeholder">💬<br><br>Espaço reservado para recomendação de ${r}</div>
+        <div class="test-author" style="margin-top:1.5rem;">
+          <div class="test-avatar">${r[0]}</div>
+          <div><div class="test-name">${r}</div><div class="test-role">Em breve</div></div>
+        </div>
+      </div>`).join('');
+  } else {
+    tg.innerHTML = C.depoimentos.map(d=>`
+      <div class="test-card fade-in">
+        <div class="test-quote">"</div>
+        <div class="test-text">${d.texto}</div>
+        <div class="test-author">
+          <div class="test-avatar">${d.iniciais}</div>
+          <div><div class="test-name">${d.nome}</div><div class="test-role">${d.cargo}</div></div>
+        </div>
+      </div>`).join('');
+  }
+
+  /* contato */
+  document.getElementById('contact-items').innerHTML = `
+    <a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener" class="contact-info-item fade-in" onclick="trackClick('whatsapp','contato')">
+      <div class="contact-ico">📱</div>
+      <div><div class="contact-type">WhatsApp</div><div class="contact-label">Clique para iniciar conversa</div></div>
+    </a>
+    <a href="mailto:${C.email}" class="contact-info-item fade-in fade-in-delay-1" onclick="trackClick('email','contato')">
+      <div class="contact-ico">📧</div>
+      <div><div class="contact-type">E-mail</div><div class="contact-label">${C.email}</div></div>
+    </a>
+    <a href="${C.linkedin}" target="_blank" rel="noopener" class="contact-info-item fade-in fade-in-delay-2" onclick="trackClick('linkedin','contato')">
+      <div class="contact-ico">💼</div>
+      <div><div class="contact-type">LinkedIn</div><div class="contact-label">${C.linkedin.replace('https://','')}</div></div>
+    </a>
+    <div class="contact-info-item fade-in" style="cursor:default;">
+      <div class="contact-ico">📍</div>
+      <div><div class="contact-type">Localização</div><div class="contact-label">${C.cidade}, Brasil</div></div>
+    </div>`;
+
+  document.getElementById('avail-btn').href = `https://wa.me/${C.whatsapp}`;
+
+  /* footer */
+  document.getElementById('footer-nome').textContent  = C.nome;
+  document.getElementById('footer-slogan').textContent = C.slogan;
+  document.getElementById('footer-copy').innerHTML =
+    `Coordenador de Controle da Qualidade · Engenheiro de Produção · ${C.crea}<br>${C.cidade} · Brasil · ${new Date().getFullYear()}`;
+}
+
+/* ── SCROLL ANIMATIONS ─────────────────────────────────── */
+function initAnimations() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  setTimeout(() => {
+    document.querySelectorAll('.hero .fade-in').forEach(el => el.classList.add('visible'));
+  }, 80);
+
+  /* counters */
+  const cObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.target;
+      const start = performance.now();
+      const dur = 1600;
+      const tick = now => {
+        const t = Math.min((now - start) / dur, 1);
+        el.textContent = Math.round((1 - Math.pow(1-t, 3)) * target);
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      cObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => cObs.observe(el));
+}
+
+/* ── INIT ──────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  render();
+  initAnimations();
+  trackPageView();
+});
+</script>
+</body>
+</html>
