@@ -162,7 +162,26 @@ const CONFIG = {
   /* ── DEPOIMENTOS ─────────────────────────────────────────── */
   // Para adicionar: { iniciais:"AB", nome:"Nome", cargo:"Cargo · Empresa", texto:"Depoimento aqui." }
   // Para manter placeholder: deixe o array vazio []
-  depoimentos: [],
+  depoimentos: [
+    {
+      iniciais: "HC",
+      nome: "Eng° Henrique Cezar",
+      cargo: "Gerente Operacional · Orion RPR",
+      texto: "Tive a oportunidade de trabalhar diretamente com Anderson Figueiredo em contratos de manutenção industrial e paradas de unidades. Destaco seu comprometimento com a qualidade, excelente organização documental e foco no atendimento aos requisitos técnicos e contratuais. Sua capacidade de planejamento, comunicação com clientes e equipes de campo, aliada ao conhecimento das normas Petrobras, faz dele um profissional diferenciado e altamente confiável para projetos de grande porte."
+    },
+    {
+      iniciais: "MC",
+      nome: "Marcus Chianchiano",
+      cargo: "Coordenador de Manutenção · ACELEN/REFMAT",
+      texto: "Recomendo Anderson pelo excelente trabalho desenvolvido na área de Qualidade em paradas de manutenção industrial, obras e serviços de manutenção em contratos de rotina. É um profissional com sólida atuação tanto na gestão da qualidade quanto no controle de qualidade em campo, demonstrando organização, comprometimento e domínio técnico. Anderson se destaca pela postura colaborativa, facilidade de relacionamento e capacidade de liderança — conduz pessoas com equilíbrio e responsabilidade, contribuindo diretamente para o cumprimento dos padrões de qualidade e alcance dos resultados esperados."
+    },
+    {
+      iniciais: "AA",
+      nome: "Antonildo Alcântara",
+      cargo: "Gerente de Contratos · PSV Solutions",
+      texto: "Tive a oportunidade de trabalhar com o Anderson Figueiredo e recomendo fortemente seus serviços como coordenador de controle de qualidade. Ele se destaca pela competência técnica, entrega de resultados dentro do prazo e excelente comunicação."
+    }
+  ],
 
   /* ── FORMULÁRIO DE LEADS ─────────────────────────────────── */
   formTitulo:  "Deixe seu contato",
@@ -203,7 +222,7 @@ const CONFIG = {
   .hero::after { content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent); }
   .hero-grid { position:absolute;inset:0;background-image:linear-gradient(rgba(26,109,181,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,109,181,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none; }
   .hero-content { position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center;max-width:1100px;width:100%; }
- .avatar-frame { width:clamp(400px,22vw,240px);height:clamp(400px,22vw,240px);border-radius:16px;border:2px solid rgba(26,109,181,.5);padding:0;background:linear-gradient(135deg,var(--accent),var(--petroleum));position:relative; }
+ .avatar-frame { width:clamp(160px,22vw,240px);height:clamp(160px,22vw,240px);border-radius:16px;border:2px solid rgba(26,109,181,.5);padding:0;background:linear-gradient(135deg,var(--accent),var(--petroleum));position:relative; }
 
 .avatar-frame::after { content:'';position:absolute;inset:-8px;border-radius:20px;border:1px solid rgba(184,189,199,.12); }
 
